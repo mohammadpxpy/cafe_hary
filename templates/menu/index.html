@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>کافه هری</title>
+
+  <!-- Bootstrap -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+
+  <!-- MAIN CSS قالب (اضافه شد) -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+
+  <style>
+    body{
+      background:#0f0f0f;
+      color:white;
+      font-family:tahoma;
+    }
+
+    .header{
+      background:#111;
+      padding:15px;
+      text-align:center;
+      position:sticky;
+      top:0;
+      z-index:10;
+      border-bottom:1px solid #222;
+    }
+
+    .title{
+      color:#f5c542;
+      font-weight:bold;
+      margin:0;
+    }
+
+    .cat-title{
+      margin:40px 0 20px;
+      text-align:center;
+      color:#f5c542;
+      font-weight:bold;
+    }
+
+    .card-menu{
+      background:#1a1a1a;
+      border:1px solid #2a2a2a;
+      border-radius:15px;
+      padding:12px;
+      display:flex;
+      gap:15px;
+      align-items:center;
+      transition:.3s;
+      height:100%;
+    }
+
+    .card-menu:hover{
+      transform:scale(1.02);
+      border-color:#f5c542;
+      box-shadow:0 0 15px rgba(245,197,66,0.2);
+    }
+
+    .card-menu img{
+      width:80px;
+      height:80px;
+      object-fit:cover;
+      border-radius:12px;
+    }
+
+    .price{
+      color:#f5c542;
+      font-weight:bold;
+    }
+
+    .badge-custom{
+      font-size:12px;
+      padding:5px 10px;
+      border-radius:20px;
+    }
+
+    .section{
+      padding:20px;
+    }
+
+    /* بهتر شدن موبایل */
+    @media(max-width:768px){
+      .card-menu{
+        flex-direction:row;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <h3 class="title">☕کافه هری</h3>
+</div>
+
+<!-- CONTENT -->
+<div class="container section">
+
+{% for cat in categories %}
+
+  <h4 class="cat-title">{{ cat.name }}</h4>
+
+  <div class="row">
+
+    {% for p in cat.products.all %}
+
+    <div class="col-12 col-md-6 mb-3">
+
+      <div class="card-menu">
+
+        {% if p.image %}
+          <img src="{{ p.image.url }}">
+        {% else %}
+          <img src="{% static 'assets/img/default.jpg' %}">
+        {% endif %}
+
+        <div class="w-100">
+
+          <h5 class="mb-1">{{ p.name }}</h5>
+
+          <div class="d-flex justify-content-between align-items-center">
+
+            <span class="price">{{ p.price }} تومان</span>
+
+            {% if p.available %}
+              <span class="badge bg-success badge-custom">موجود</span>
+            {% else %}
+              <span class="badge bg-danger badge-custom">ناموجود</span>
+            {% endif %}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+{% endfor %}
+
+</div>
+
+<!-- JS های قالب (اضافه شد) -->
+<script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+<script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+</html>
